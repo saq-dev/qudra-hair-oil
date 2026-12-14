@@ -44,13 +44,40 @@ npm run build
 
 Is se `out/` folder banta hai — yahi poori website hai (sirf HTML/CSS/JS, server ki zaroorat nahi).
 
-## 4. Free hosting par deploy (3 options)
+## 4. Free hosting par deploy
 
-**A) Cloudflare Pages (recommended — free, business use allowed, unlimited bandwidth)**
-1. Code GitHub par upload karein (new repo → files upload).
-2. dash.cloudflare.com → Workers & Pages → Create → Pages → Connect to Git → repo select.
-3. Build command: `npm run build` · Output directory: `out` → Deploy.
-4. Link milega: `qudra-hair-oil.pages.dev`
+**Abhi live hai (GitHub Pages — free):**
+
+- Site: https://saq-dev.github.io/qudra-hair-oil/
+- Code: https://github.com/saq-dev/qudra-hair-oil
+- Pages ka source: `gh-pages` branch (build ki hui `out/` folder isi branch mein jati hai)
+
+Site update karne ka tareeqa (`main` par kaam karne ke baad):
+
+```bash
+npm run build          # ya: NEXT_PUBLIC_BASE_PATH=/qudra-hair-oil npm run build
+```
+
+`gh-pages` branch par `out/` ka content push kar dein. Behtar ye hai ke **auto-deploy** on
+kar lein — aik dafa ye command chalayein:
+
+```bash
+gh auth refresh -s workflow
+```
+
+Phir `.github/workflows/deploy.yml` commit kar ke push karein, aur repo Settings → Pages →
+Source = **GitHub Actions** set kar dein. Us ke baad har push par site khud build aur deploy ho jayegi.
+
+> **basePath:** GitHub Pages project site `/qudra-hair-oil` subpath par chalti hai, is liye build
+> ke waqt `NEXT_PUBLIC_BASE_PATH` set hota hai (`next.config.mjs` dekhein). Apna domain lagane ke
+> baad ye khali rakhein — tab site root `/` par hoti hai.
+
+**Doosre free options:**
+
+**A) Cloudflare Pages (business use allowed, unlimited bandwidth)**
+1. dash.cloudflare.com → Workers & Pages → Create → Pages → Connect to Git → repo select.
+2. Build command: `npm run build` · Output directory: `out` → Deploy.
+3. Link milega: `qudra-hair-oil.pages.dev` (root par, is liye basePath ki zaroorat nahi).
 
 **B) Netlify (sab se aasaan, GitHub ki bhi zaroorat nahi)**
 1. `npm run build` chalayein.
