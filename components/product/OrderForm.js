@@ -15,7 +15,7 @@ const clamp = (n) => Math.max(1, Math.min(20, Number(n) || 1));
 
 // Order form: customer details bharta hai, WhatsApp mein poora order type ho kar khulta hai
 export default function OrderForm() {
-  const [f, setF] = useState({ name: "", phone: "", city: "", address: "", notes: "", product: products[1].id, qty: 1 });
+  const [f, setF] = useState({ name: "", phone: "", city: "", address: "", notes: "", product: products[0].id, qty: 1 });
   const [tried, setTried] = useState(false);
   const [sent, setSent] = useState(false);
 

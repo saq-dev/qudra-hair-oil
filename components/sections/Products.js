@@ -7,8 +7,8 @@ export default function Products() {
   return (
     <section className="section" id="products">
       <div className="wrap">
-        <SectionHead title="Choose your pack" text="One oil, four sizes. Bigger packs cost less per bottle and last a family a full season." />
-        <div className={styles.grid}>
+        <SectionHead title="Our oil" text="One herbal hair oil, made to a single recipe. Cash on delivery all over Pakistan." />
+        <div className={`${styles.grid} ${products.length === 1 ? styles.one : ""}`}>
           {products.map((p, i) => (
             <ProductCard key={p.id} product={p} index={i} />
           ))}
