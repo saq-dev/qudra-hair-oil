@@ -1,0 +1,12 @@
+.bar { overflow: hidden; background: var(--deep); color: #e6efe1; font-size: 14px; font-weight: 600; }
+.track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+.bar:hover .track { animation-play-state: paused; }
+.group { display: flex; flex: none; }
+.group span { display: flex; align-items: center; gap: 28px; padding: 9px 0 9px 28px; white-space: nowrap; }
+.group span::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; width: auto; justify-content: center; }
+  .group + .group, .group span:not(:first-child) { display: none; }
+  .group span::after { display: none; }
+}

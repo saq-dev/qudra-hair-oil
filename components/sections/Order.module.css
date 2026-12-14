@@ -1,0 +1,9 @@
+.section { background: linear-gradient(180deg, var(--sage), #fff); }
+.split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: start; }
+.intro h2 { color: var(--green); }
+.intro > p { max-width: 30em; color: var(--muted); font-size: 17px; }
+.ticks { display: grid; gap: 14px; margin: 26px 0; }
+.ticks li { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.ticks svg { flex: none; width: 40px; height: 40px; padding: 8px; border-radius: 12px; background: var(--green); color: var(--gold-2); }
+.call a { color: var(--green); font-weight: 800; }
+@media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); gap: 32px; } }

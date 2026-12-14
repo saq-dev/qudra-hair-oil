@@ -1,0 +1,5 @@
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 40px; margin-bottom: clamp(28px, 4vw, 44px); }
+.head h2 { margin: 0; color: var(--green); }
+.head p { margin: 0; max-width: 32em; color: var(--muted); font-size: 17px; }
+.light h2 { color: #fff; }
+.light p { color: #cfe0c8; }

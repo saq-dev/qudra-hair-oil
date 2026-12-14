@@ -1,0 +1,46 @@
+.btn {
+  --bg: var(--gold);
+  --fg: #1b1404;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 800 16px/1.1 var(--font-body), sans-serif;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background-color 0.25s;
+}
+.btn svg { width: 22px; height: 22px; flex: none; transition: transform 0.4s var(--ease); }
+/* chamak (shine) jo hover par guzarti hai */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--ease);
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -8px rgb(0 0 0 / 0.35); }
+.btn:hover::after { transform: translateX(120%); }
+.btn:hover svg { transform: rotate(-10deg) scale(1.08); }
+.btn:active { transform: translateY(0) scale(0.98); }
+
+.gold { --bg: var(--gold); --fg: #1b1404; }
+.gold:hover { --bg: #ecb53e; }
+.wa { --bg: var(--wa-2); --fg: #fff; }
+.wa:hover { --bg: #189a4a; }
+.green { --bg: var(--green); --fg: #fff; }
+.line { --bg: transparent; --fg: currentColor; border-color: currentColor; }
+.line:hover { --bg: rgb(255 255 255 / 0.1); }
+.block { width: 100%; }

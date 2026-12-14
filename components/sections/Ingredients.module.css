@@ -1,0 +1,12 @@
+.section { position: relative; overflow: hidden; background: var(--green); color: #eef5ea; }
+.section::before { content: ""; position: absolute; width: 520px; aspect-ratio: 1; right: -160px; top: -200px; border-radius: 50%; background: radial-gradient(circle, rgb(243 207 114 / 0.16), transparent 70%); pointer-events: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 34px 22px; text-align: center; }
+.art { width: 116px; height: 116px; margin: 0 auto 14px; border-radius: 50%; box-shadow: 0 0 0 0 rgb(243 207 114 / 0.5); transition: transform 0.7s var(--spring), box-shadow 0.5s; }
+.grid li:hover .art { transform: rotate(-10deg) scale(1.08); box-shadow: 0 0 0 8px rgb(243 207 114 / 0.18); }
+.grid h3 { margin: 0; color: #fff; }
+.ur { margin: 0 0 4px; color: var(--gold-2); font-size: 17px; }
+.grid p:last-child { margin: 0; color: #cfe0c8; font-size: 15px; }
+@media (max-width: 600px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+  .art { width: 92px; height: 92px; }
+}

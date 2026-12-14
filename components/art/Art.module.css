@@ -1,0 +1,20 @@
+/* Hero illustration ki animations */
+.float { animation: float 6s ease-in-out infinite; }
+.floatSlow { animation: float 7.5s 1.2s ease-in-out infinite; }
+.sway, .swayR { transform-box: fill-box; transform-origin: 0% 50%; animation: sway 7s ease-in-out infinite; }
+.swayR { animation-duration: 8.5s; animation-direction: reverse; }
+.sprig { transform-box: fill-box; transform-origin: 50% 100%; animation: sprig 6s ease-in-out infinite; }
+.glow { transform-box: fill-box; transform-origin: center; animation: glow 6s ease-in-out infinite; }
+.orbit { transform-box: fill-box; transform-origin: center; animation: spin 60s linear infinite; }
+.drip { animation: drip 4.5s ease-in-out infinite; }
+.drip2 { animation: drip 5.5s 1.5s ease-in-out infinite; }
+
+@keyframes float { 50% { transform: translateY(-12px); } }
+@keyframes sway { 50% { transform: rotate(6deg); } }
+@keyframes sprig { 50% { transform: rotate(-4deg); } }
+@keyframes glow { 50% { transform: scale(1.06); opacity: 0.85; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes drip { 0%, 100% { transform: translateY(0); opacity: 0.9; } 50% { transform: translateY(10px); opacity: 0.6; } }
+@media (prefers-reduced-motion: reduce) {
+  .float, .floatSlow, .sway, .swayR, .sprig, .glow, .orbit, .drip, .drip2 { animation: none; }
+}
